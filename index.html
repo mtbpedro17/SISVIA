@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>SISVIA - Login</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #01142c;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .login-container {
+            background: #051f40;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid #1e3a5f;
+        }
+        .input-field {
+            background: #0a2a5a;
+            border: 2px solid #1e3a5f;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .input-field::placeholder {
+            color: #94a3b8;
+        }
+        .input-field:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: #1e3a5f;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        .btn-secondary {
+            background: #1e3a5f;
+            border: 2px solid #334155;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #2d4a7a;
+            border-color: #3b82f6;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            color: #94a3b8;
+        }
+        .tab-button.active {
+            color: #3b82f6;
+            border-bottom: 3px solid #3b82f6;
+            background: #0a2a5a;
+        }
+        .tab-container {
+            background: #0a2a5a;
+            border: 1px solid #1e3a5f;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="login-container w-full max-w-md p-8">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            
+                <img src="/img/logo.png" alt="SISVIA Logo" width="200" class="mx-auto mb-4">
+            
+            <h1 class="text-3xl font-bold text-white">SISVIA</h1>
+            <p class="text-gray-400 mt-2">Sistema Integrado de Monitoramento de Vias</p>
+        </div>
+
+        <!-- Abas Login/Cadastro -->
+        <div class="tab-container flex rounded-2xl p-1 mb-6">
+            <button class="tab-button flex-1 py-3 rounded-2xl font-semibold text-center active" onclick="showTab('login')">
+                Entrar
+            </button>
+            <button class="tab-button flex-1 py-3 rounded-2xl font-semibold text-center" onclick="showTab('cadastro')">
+                Cadastrar
+            </button>
+        </div>
+
+        <!-- Formulário de Login -->
+        <form id="login-form" onsubmit="fazerLogin(event)">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Telefone ou Email</label>
+                    <input type="text" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="(11) 99999-9999 ou seu@email.com"
+                           required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Senha</label>
+                    <input type="password" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="Digite sua senha"
+                           required>
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="rounded border-gray-600 bg-[#0a2a5a] text-blue-500 focus:ring-blue-500">
+                        <span class="ml-2 text-sm text-gray-400">Lembrar-me</span>
+                    </label>
+                    <a href="#" class="text-sm text-blue-400 hover:text-blue-300">Esqueci a senha</a>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-2xl text-white font-semibold text-lg">
+                    Entrar
+                </button>
+            </div>
+        </form>
+
+        <!-- Formulário de Cadastro -->
+        <form id="cadastro-form" class="hidden" onsubmit="fazerCadastro(event)">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Nome Completo</label>
+                    <input type="text" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="Seu nome completo"
+                           required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Telefone</label>
+                    <input type="tel" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="(11) 99999-9999"
+                           required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                    <input type="email" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="seu@email.com"
+                           required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Senha</label>
+                    <input type="password" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="Mínimo 8 caracteres"
+                           minlength="8"
+                           required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Confirmar Senha</label>
+                    <input type="password" 
+                           class="input-field w-full px-4 py-3 rounded-2xl focus:outline-none"
+                           placeholder="Digite novamente"
+                           required>
+                </div>
+                <label class="flex items-start">
+                    <input type="checkbox" class="mt-1 rounded border-gray-600 bg-[#0a2a5a] text-blue-500 focus:ring-blue-500" required>
+                    <span class="ml-2 text-sm text-gray-400">
+                        Concordo com os <a href="#" class="text-blue-400 hover:text-blue-300">Termos de Uso</a> e 
+                        <a href="#" class="text-blue-400 hover:text-blue-300">Política de Privacidade</a>
+                    </span>
+                </label>
+                <button type="submit" class="btn-primary w-full py-3 rounded-2xl text-white font-semibold text-lg">
+                    Criar Conta
+                </button>
+            </div>
+        </form>
+
+        <!-- Divisor -->
+        <div class="flex items-center my-6">
+            <div class="flex-1 border-t border-gray-700"></div>
+            <span class="px-4 text-gray-500 text-sm">ou</span>
+            <div class="flex-1 border-t border-gray-700"></div>
+        </div>
+
+        <!-- Acesso como Visitante -->
+        <div class="text-center">
+            <button onclick="acessoVisitante()" 
+                    class="btn-secondary w-full py-3 rounded-2xl font-semibold text-gray-300 hover:text-white transition-colors">
+                Entrar como Visitante
+            </button>
+            <p class="text-xs text-gray-500 mt-2">Acesso limitado às funcionalidades básicas</p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Esconder todos os formulários
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('cadastro-form').classList.add('hidden');
+            
+            // Remover active de todas as abas
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-gray-400');
+            });
+            
+            // Mostrar formulário selecionado e ativar aba
+            document.getElementById(tabName + '-form').classList.remove('hidden');
+            event.target.classList.add('active');
+            event.target.classList.remove('text-gray-400');
+        }
+
+        function fazerLogin(event) {
+            event.preventDefault();
+            // Simulação de login
+            alert('Login realizado com sucesso!');
+            window.location.href = 'inicio.html';
+        }
+
+        function fazerCadastro(event) {
+            event.preventDefault();
+            // Simulação de cadastro
+            alert('Conta criada com sucesso!');
+            showTab('login');
+        }
+
+        function acessoVisitante() {
+            if(confirm('Como visitante, você terá acesso limitado às funcionalidades. Deseja continuar?')) {
+                window.location.href = 'inicio.html?modo=visitante';
+            }
+        }
+
+        // Validação de senha no cadastro
+        document.querySelectorAll('input[type="password"]').forEach(input => {
+            input.addEventListener('input', function() {
+                const senha = document.querySelector('#cadastro-form input[type="password"]');
+                const confirmar = document.querySelectorAll('#cadastro-form input[type="password"]')[1];
+                
+                if(senha.value && confirmar.value) {
+                    if(senha.value !== confirmar.value) {
+                        confirmar.style.borderColor = '#ef4444';
+                    } else {
+                        confirmar.style.borderColor = '#1e3a5f';
+                    }
+                }
+            });
+        });
+
+        // Efeitos visuais nos inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.background = '#1e3a5f';
+                this.parentElement.classList.add('text-blue-400');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.background = '#0a2a5a';
+                this.parentElement.classList.remove('text-blue-400');
+            });
+        });
+
+        // Inicializar com a aba de login ativa
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('login');
+        });
+    </script>
+</body>
+</html>

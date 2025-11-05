@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SISVIA - Sistema Integrado de Monitoramento de Congestionamento nas Vias">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #01142c;
+            overflow: hidden;
+        }
+        
+        .sidebar-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: #fccd31;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar-link:hover::before,
+        .sidebar-link.active::before {
+            transform: translateX(0);
+        }
+        
+        .card {
+            background: #0a2a5a;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #1e3a5f;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: currentColor;
+            opacity: 0.3;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .progress-bar {
+            background: #1e3a5f;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 16.666667%;
+            overflow-y: auto;
+        }
+        
+        .content {
+            margin-left: 16.666667%;
+            width: 83.333333%;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .content::-webkit-scrollbar-track {
+            background: #0a2a5a;
+        }
+        
+        .content::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+        
+        .content::-webkit-scrollbar-thumb:hover {
+            background: #2d4a7a;
+        }
+        
+        .header-fixed {
+            background: #01142c;
+            border-bottom: 1px solid #1e3a5f;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .filter-btn.active {
+            background: #fccd31;
+            color: #051f40;
+        }
+        
+        .chart-container {
+            background: linear-gradient(145deg, #0a2a5a, #051f40);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #1e3a5f;
+        }
+        
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .metric-item {
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .metric-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: #fccd31;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .gsm-signal {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 20px;
+        }
+        
+        .signal-bar {
+            width: 4px;
+            background: #4CAF50;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .signal-bar:nth-child(1) { height: 6px; }
+        .signal-bar:nth-child(2) { height: 10px; }
+        .signal-bar:nth-child(3) { height: 14px; }
+        .signal-bar:nth-child(4) { height: 18px; }
+        
+        .call-item {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .call-item:hover {
+            background: #1e3a5f;
+            border-left-color: #fccd31;
+            transform: translateX(4px);
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+        
+        .btn-primary {
+            background-color: #004AAD;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #003588;
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background-color: #fccd31;
+            color: #051f40;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e6b800;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: #D32F2F;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #0a2a5a;
+            border-radius: 12px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid #1e3a5f;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+    
+    <title>SISVIA - Central Telefônica</title>
+</head>
+<body class="bg-[#01142c] text-white">
+    <!-- MENU LATERAL FIXO -->
+    <div class="sidebar flex flex-col bg-[#051f40] shadow-2xl shadow-gray-900/50">
+        <!-- Logo -->
+        <div class="p-6 border-b border-white/10">
+            <img src="/img/logo.png" alt="SISVIA Logo" class="w-32 mx-auto">
+        </div>
+        
+        <!-- Navegação -->
+        <nav class="flex-1 p-4 space-y-2">
+            <a href="dashboard.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-home"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            
+            <a href="sensores.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-microchip"></i>
+                <span class="font-medium">Sensores</span>
+            </a>
+            
+            <a href="camaras.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-camera"></i>
+                <span class="font-medium">Câmeras</span>
+            </a>
+            
+            <a href="ocorrencias.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-exclamation-triangle"></i>
+                <span class="font-medium">Ocorrências</span>
+            </a>
+            
+            <a href="usuarios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-user"></i>
+                <span class="font-medium">Usuários</span>
+            </a>
+            
+            <a href="relatorios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-chart-line"></i>
+                <span class="font-medium">Relatórios</span>
+            </a>
+            
+            <a href="central_telefone.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg text-white bg-white/10">
+                <i class="w-6 text-center fa-solid fa-phone"></i>
+                <span class="font-medium">Central Telefônica</span>
+            </a>
+            
+            <a href="configuracoes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                <i class="w-6 text-center fa-solid fa-cog"></i>
+                <span class="font-medium">Configurações</span>
+            </a>
+        </nav>
+        
+        <!-- Footer do menu -->
+        <div class="p-4 border-t border-white/10">
+            <div class="text-center text-white/60 text-sm">
+                v1.0.0
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO COM SCROLL -->
+    <div class="content p-6">
+        <div class="flex flex-col gap-6">
+            <!-- CABEÇALHO FIXO -->
+            <div class="header-fixed flex justify-between items-center p-6 z-50 fixed top-0 right-0 w-[83.333333%]">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">Central Telefônica GSM + ELASTIX</h1>
+                    <p class="text-white/60 mt-1">Monitoramento e gestão de comunicações</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 bg-[#4CAF50] rounded-full pulse"></div>
+                        <span class="text-[#4CAF50] font-semibold">Sistema Online</span>
+                    </div>
+                    <button class="btn btn-primary" id="gsmManagerBtn">
+                        <i class="fas fa-sim-card"></i>Gerenciar GSM
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARDS DE STATUS -->
+            <div class="grid grid-cols-4 gap-6 fade-in" style="margin-top: 80px;">
+                <div class="stat-card bg-[#144a92] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">GSM 1</div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-sim-card text-blue-300"></i>
+                            <div class="gsm-signal">
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-3xl font-bold text-[#fccd31]">Vivo</span>
+                    </div>
+                    <div class="mt-2">
+                        <span class="trend-indicator bg-green-500/20 text-green-400">
+                            <i class="fas fa-signal mr-1"></i>Excelente
+                        </span>
+                        <span class="text-white/60 text-sm ml-2">-65 dBm</span>
+                    </div>
+                </div>
+
+                <div class="stat-card bg-[#74222c] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">GSM 2</div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-sim-card text-red-300"></i>
+                            <div class="gsm-signal">
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar"></div>
+                                <div class="signal-bar" style="background: #FFC107;"></div>
+                                <div class="signal-bar" style="background: #FFC107;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-3xl font-bold text-[#FFC107]">Claro</span>
+                    </div>
+                    <div class="mt-2">
+                        <span class="trend-indicator bg-yellow-500/20 text-yellow-400">
+                            <i class="fas fa-signal mr-1"></i>Moderado
+                        </span>
+                        <span class="text-white/60 text-sm ml-2">-85 dBm</span>
+                    </div>
+                </div>
+
+                <div class="stat-card bg-[#185754] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">ELASTIX</div>
+                        <i class="fa-solid fa-server text-green-300"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-3xl font-bold text-green-400">Online</span>
+                    </div>
+                    <div class="mt-2">
+                        <span class="trend-indicator bg-green-500/20 text-green-400">
+                            <i class="fas fa-check-circle mr-1"></i>Executando
+                        </span>
+                        <span class="text-white/60 text-sm ml-2">CPU: 24% | RAM: 1.2GB</span>
+                    </div>
+                </div>
+
+                <div class="stat-card bg-[#2d3748] rounded-xl p-6 text-white border border-white/10">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">Linhas Ativas</div>
+                        <i class="fa-solid fa-phone text-yellow-300"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-3xl font-bold text-yellow-400">8/12</span>
+                    </div>
+                    <div class="mt-2">
+                        <span class="trend-indicator bg-purple-500/20 text-purple-400">
+                            <i class="fas fa-sliders-h mr-1"></i>4 disponíveis
+                        </span>
+                        <span class="text-white/60 text-sm ml-2">Capacidade: 67%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAINÉIS PRINCIPAIS -->
+            <div class="grid grid-cols-2 gap-6 fade-in">
+                <!-- PAINEL GSM -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg flex items-center">
+                            <i class="fas fa-broadcast-tower mr-2 text-[#004AAD]"></i>
+                            Status dos Gateways GSM
+                        </h3>
+                        <button class="btn btn-accent" id="refreshStatusBtn">
+                            <i class="fas fa-sync-alt"></i>Atualizar Status
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Gateway GSM 1 -->
+                        <div class="metric-item p-4 rounded-lg bg-white/5">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-sim-card text-[#004AAD] text-xl"></i>
+                                    <div>
+                                        <div class="font-semibold">GSM Gateway 1</div>
+                                        <div class="text-sm text-gray-400">Modem: Huawei E173 | Chip: Vivo</div>
+                                    </div>
+                                </div>
+                                <span class="status-badge bg-[#4CAF50] text-white">
+                                    <i class="fas fa-circle" style="font-size: 8px;"></i>Online
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                <div>
+                                    <div class="text-gray-400">Sinal</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="gsm-signal">
+                                            <div class="signal-bar"></div>
+                                            <div class="signal-bar"></div>
+                                            <div class="signal-bar"></div>
+                                            <div class="signal-bar"></div>
+                                        </div>
+                                        <span class="text-green-400">-65 dBm</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">Linhas</div>
+                                    <div class="text-white">4/4 Ativas</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">Chamadas</div>
+                                    <div class="text-white">2 Ativas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gateway GSM 2 -->
+                        <div class="metric-item p-4 rounded-lg bg-white/5">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-sim-card text-[#FFC107] text-xl"></i>
+                                    <div>
+                                        <div class="font-semibold">GSM Gateway 2</div>
+                                        <div class="text-sm text-gray-400">Modem: ZTE MF833 | Chip: Claro</div>
+                                    </div>
+                                </div>
+                                <span class="status-badge bg-[#4CAF50] text-white">
+                                    <i class="fas fa-circle" style="font-size: 8px;"></i>Online
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                <div>
+                                    <div class="text-gray-400">Sinal</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="gsm-signal">
+                                            <div class="signal-bar"></div>
+                                            <div class="signal-bar"></div>
+                                            <div class="signal-bar" style="background: #FFC107;"></div>
+                                            <div class="signal-bar" style="background: #FFC107;"></div>
+                                        </div>
+                                        <span class="text-yellow-400">-85 dBm</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">Linhas</div>
+                                    <div class="text-white">4/4 Ativas</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">Chamadas</div>
+                                    <div class="text-white">1 Ativa</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ações GSM -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button class="btn btn-primary" id="addGatewayBtn">
+                                <i class="fas fa-plus-circle"></i>Adicionar Gateway
+                            </button>
+                            <button class="btn btn-accent" id="configureGsmBtn">
+                                <i class="fas fa-cog"></i>Configurar GSM
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAINEL ELASTIX -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg flex items-center">
+                            <i class="fas fa-server mr-2 text-[#4CAF50]"></i>
+                            Painel Elastix
+                        </h3>
+                        <button class="btn btn-primary" id="accessElastixBtn">
+                            <i class="fas fa-external-link-alt"></i>Acessar Elastix
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Status Elastix -->
+                        <div class="metric-item p-4 rounded-lg bg-white/5">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-semibold">Status do PBX</h4>
+                                <span class="status-badge bg-[#4CAF50] text-white">
+                                    <i class="fas fa-circle" style="font-size: 8px;"></i>Executando
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <div class="text-gray-400">Uptime</div>
+                                    <div class="text-white">15 dias, 2:34:12</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">Chamadas Ativas</div>
+                                    <div class="text-white">3</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">RAM Usada</div>
+                                    <div class="text-white">1.2GB / 4GB</div>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400">CPU</div>
+                                    <div class="text-white">24%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Configurações Elastix -->
+                        <div class="metric-item p-4 rounded-lg bg-white/5">
+                            <h4 class="font-semibold mb-3">Configurações Integradas</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Roteamento GSM</span>
+                                    <span class="status-badge bg-[#4CAF50] text-white">Ativo</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">IVR Automático</span>
+                                    <span class="status-badge bg-[#4CAF50] text-white">Ativo</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Gravação de Chamadas</span>
+                                    <span class="status-badge bg-[#4CAF50] text-white">Ativo</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Relatórios Automáticos</span>
+                                    <span class="status-badge bg-[#FFC107] text-[#051f40]">Parcial</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ações Rápidas -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button class="btn btn-accent" id="testLineBtn">
+                                <i class="fas fa-phone-volume"></i>Testar Linha
+                            </button>
+                            <button class="btn btn-primary" id="reportsBtn">
+                                <i class="fas fa-file-invoice"></i>Relatórios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAMADAS EM TEMPO REAL -->
+            <div class="card fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-lg flex items-center">
+                        <i class="fas fa-phone-alt mr-2 text-[#fccd31]"></i>
+                        Chamadas em Tempo Real
+                    </h3>
+                    <div class="flex gap-2">
+                        <select class="bg-[#1e3a5f] border border-[#2d4a7a] rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#fccd31] transition-colors" id="lineFilter">
+                            <option>Todas as linhas</option>
+                            <option>GSM 1 - Vivo</option>
+                            <option>GSM 2 - Claro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4" id="callsContainer">
+                    <!-- Chamada Ativa 1 -->
+                    <div class="call-item bg-[#1e3a5f] rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <div class="font-semibold">+55 11 98765-4321</div>
+                                <div class="text-sm text-gray-400">GSM 1 - Linha 2</div>
+                            </div>
+                            <span class="status-badge bg-[#FFC107] text-[#051f40]">Ativa</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[#FFC107] mb-2" id="callTimer1">01:45</div>
+                        <div class="text-sm text-gray-300">Operador: João Silva</div>
+                        <button class="btn btn-danger w-full mt-3 end-call-btn" data-call="1">
+                            <i class="fas fa-phone-slash"></i>Finalizar
+                        </button>
+                    </div>
+
+                    <!-- Chamada Ativa 2 -->
+                    <div class="call-item bg-[#1e3a5f] rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <div class="font-semibold">+55 11 97654-3210</div>
+                                <div class="text-sm text-gray-400">GSM 2 - Linha 1</div>
+                            </div>
+                            <span class="status-badge bg-[#FFC107] text-[#051f40]">Ativa</span>
+                        </div>
+                        <div class="text-2xl font-bold text-[#FFC107] mb-2" id="callTimer2">00:32</div>
+                        <div class="text-sm text-gray-300">Operador: Maria Santos</div>
+                        <button class="btn btn-danger w-full mt-3 end-call-btn" data-call="2">
+                            <i class="fas fa-phone-slash"></i>Finalizar
+                        </button>
+                    </div>
+
+                    <!-- Nova Chamada -->
+                    <div class="bg-[#1e3a5f] rounded-lg p-4 border-2 border-dashed border-[#2d4a7a]">
+                        <div class="text-center text-gray-400">
+                            <i class="fas fa-phone-plus text-2xl mb-2"></i>
+                            <div class="text-sm">Aguardando chamada...</div>
+                            <button class="btn btn-primary w-full mt-3" id="addLineBtn">
+                                <i class="fas fa-plus"></i>Adicionar Linha
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESTATÍSTICAS E RELATÓRIOS -->
+            <div class="card fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-bold text-lg">Estatísticas GSM + Elastix</h3>
+                    <div class="flex gap-2">
+                        <button class="filter-btn active px-3 py-1 bg-[#fccd31] text-[#051f40] rounded text-sm font-medium">
+                            Diário
+                        </button>
+                        <button class="filter-btn px-3 py-1 bg-white/5 rounded text-white/80 hover:bg-white/10 transition-colors text-sm">
+                            Semanal
+                        </button>
+                        <button class="filter-btn px-3 py-1 bg-white/5 rounded text-white/80 hover:bg-white/10 transition-colors text-sm">
+                            Mensal
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 gap-6">
+                    <div class="text-center p-4 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-[#4CAF50] mb-2">87%</div>
+                        <div class="text-sm text-gray-300">Qualidade GSM</div>
+                        <div class="text-xs text-gray-400">Sinal médio: -72 dBm</div>
+                    </div>
+                    <div class="text-center p-4 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-[#004AAD] mb-2">156</div>
+                        <div class="text-sm text-gray-300">Chamadas/Dia</div>
+                        <div class="text-xs text-gray-400">Média 7 dias</div>
+                    </div>
+                    <div class="text-center p-4 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-[#FFC107] mb-2">2.1m</div>
+                        <div class="text-sm text-gray-300">Duração Média</div>
+                        <div class="text-xs text-gray-400">Por chamada</div>
+                    </div>
+                    <div class="text-center p-4 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-[#fccd31] mb-2">94%</div>
+                        <div class="text-sm text-gray-300">Uptime</div>
+                        <div class="text-xs text-gray-400">Disponibilidade</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Gerenciar GSM -->
+    <div class="modal" id="gsmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="font-bold text-lg">Gerenciar Gateways GSM</h3>
+                <button class="close-modal" id="closeGsmModal">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <p>Configurações avançadas dos gateways GSM.</p>
+                <div class="flex justify-end gap-3 mt-4">
+                    <button class="btn btn-primary">Salvar</button>
+                    <button class="btn btn-accent" id="cancelGsmModal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filtros
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Simular carregamento de dados
+                    console.log('Carregando dados para:', this.textContent.trim());
+                });
+            });
+            
+            // Efeitos de hover para métricas
+            const metricItems = document.querySelectorAll('.metric-item');
+            metricItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(4px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Modal GSM
+            const gsmManagerBtn = document.getElementById('gsmManagerBtn');
+            const gsmModal = document.getElementById('gsmModal');
+            const closeGsmModal = document.getElementById('closeGsmModal');
+            const cancelGsmModal = document.getElementById('cancelGsmModal');
+            
+            gsmManagerBtn.addEventListener('click', () => {
+                gsmModal.style.display = 'flex';
+            });
+            
+            closeGsmModal.addEventListener('click', () => {
+                gsmModal.style.display = 'none';
+            });
+            
+            cancelGsmModal.addEventListener('click', () => {
+                gsmModal.style.display = 'none';
+            });
+            
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', (e) => {
+                if (e.target === gsmModal) {
+                    gsmModal.style.display = 'none';
+                }
+            });
+            
+            // Simulação de atualização de status
+            const refreshStatusBtn = document.getElementById('refreshStatusBtn');
+            
+            refreshStatusBtn.addEventListener('click', () => {
+                const originalText = refreshStatusBtn.innerHTML;
+                refreshStatusBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Atualizando...';
+                refreshStatusBtn.disabled = true;
+                
+                // Simular tempo de atualização
+                setTimeout(() => {
+                    refreshStatusBtn.innerHTML = originalText;
+                    refreshStatusBtn.disabled = false;
+                    
+                    // Simular notificação de sucesso
+                    console.log('Status atualizado com sucesso!');
+                }, 1500);
+            });
+            
+            // Simulação de temporizadores de chamada
+            let call1Seconds = 105; })

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SISVIA - Sistema Integrado de Monitoramento de Congestionamento nas Vias">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #01142c;
+        }
+        
+        .sidebar-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: #fccd31;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar-link:hover::before,
+        .sidebar-link.active::before {
+            transform: translateX(0);
+        }
+        
+        .table-row {
+            transition: background-color 0.2s ease;
+        }
+        
+        .table-row:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .camera-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 12px;
+            height: 500px;
+        }
+        
+        .camera-feed {
+            border-radius: 12px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .camera-feed:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    
+    <title>SISVIA - Sistema de Monitoramento de Trânsito</title>
+</head>
+<body class="bg-[#01142c] text-white">
+    <div class="flex min-h-screen">
+        <!-- MENU LATERAL COMPLETO -->
+        <div class="w-64 bg-[#051f40] shadow-2xl shadow-gray-900/50 flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-white/10">
+                <img src="/img/logo.png" alt="SISVIA Logo" class="w-32 mx-auto">
+            </div>
+            
+            <!-- Navegação Completa -->
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="dashboard.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-home"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                
+                <a href="sensores.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-microchip"></i>
+                    <span class="font-medium">Sensores</span>
+                </a>
+                
+                <a href="camaras.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg text-white bg-white/10">
+                    <i class="w-6 text-center fa-solid fa-camera"></i>
+                    <span class="font-medium">Câmeras</span>
+                </a>
+                
+                <a href="ocorrencias.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-exclamation-triangle"></i>
+                    <span class="font-medium">Ocorrências</span>
+                </a>
+                
+                <a href="usuarios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-user"></i>
+                    <span class="font-medium">Usuários</span>
+                </a>
+                
+                <a href="relatorios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-chart-line"></i>
+                    <span class="font-medium">Relatórios</span>
+                </a>
+                
+                <a href="central_telefone.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-phone"></i>
+                    <span class="font-medium">Central Telefônica</span>
+                </a>
+                
+                <a href="configuracoes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-cog"></i>
+                    <span class="font-medium">Configurações</span>
+                </a>
+            </nav>
+            
+            <!-- Footer do menu -->
+            <div class="p-4 border-t border-white/10">
+                <div class="text-center text-white/60 text-sm">
+                    v1.0.0
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="flex-1 p-6">
+            <!-- Cabeçalho -->
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">Câmeras de Monitoramento</h1>
+                    <p class="text-white/60 mt-1">Gerencie todas as câmeras do sistema</p>
+                </div>
+                <button class="bg-[#fccd31] text-[#051f40] px-6 py-3 rounded-lg font-semibold hover:bg-[#e6b82a] transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i>
+                    Adicionar Câmera
+                </button>
+            </div>
+
+            <!-- Cards de Status -->
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div class="bg-[#144a92] rounded-xl p-6 text-center">
+                    <div class="text-white/80 text-sm font-medium mb-2">Total de Câmeras</div>
+                    <div class="text-3xl font-bold text-white">8</div>
+                </div>
+                
+                <div class="bg-[#185754] rounded-xl p-6 text-center">
+                    <div class="text-white/80 text-sm font-medium mb-2">Câmeras Ativas</div>
+                    <div class="text-3xl font-bold text-white">5</div>
+                </div>
+                
+                <div class="bg-[#74222c] rounded-xl p-6 text-center">
+                    <div class="text-white/80 text-sm font-medium mb-2">Câmeras Offline</div>
+                    <div class="text-3xl font-bold text-white">3</div>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div class="grid grid-cols-3 gap-6">
+                <!-- Lista de Câmeras -->
+                <div class="col-span-2 bg-white/5 rounded-xl overflow-hidden">
+                    <!-- Barra de Pesquisa -->
+                    <div class="p-4 border-b border-white/10">
+                        <div class="relative">
+                            <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40"></i>
+                            <input 
+                                type="text" 
+                                placeholder="Pesquisar câmera..." 
+                                class="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-[#fccd31] transition-colors"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Tabela -->
+                    <div class="overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-white/10">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-white/80">ID</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-white/80">Localização</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-white/80">Status</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-white/80">FPS</th>
+                                    <th class="px-4 py-3 text-left text-sm font-medium text-white/80">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10">
+                                <!-- Linhas da tabela -->
+                                <tr class="table-row">
+                                    <td class="px-4 py-3">CAM-001</td>
+                                    <td class="px-4 py-3">Avenida Principal, 320</td>
+                                    <td class="px-4 py-3">
+                                        <span class="status-badge bg-green-500/20 text-green-400 border border-green-500/30">Ativa</span>
+                                    </td>
+                                    <td class="px-4 py-3">30</td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex gap-2">
+                                            <button class="p-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                                <i class="fa-solid fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="table-row">
+                                    <td class="px-4 py-3">CAM-002</td>
+                                    <td class="px-4 py-3">Rua das Flores, 150</td>
+                                    <td class="px-4 py-3">
+                                        <span class="status-badge bg-green-500/20 text-green-400 border border-green-500/30">Ativa</span>
+                                    </td>
+                                    <td class="px-4 py-3">30</td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex gap-2">
+                                            <button class="p-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                                <i class="fa-solid fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="table-row">
+                                    <td class="px-4 py-3">CAM-003</td>
+                                    <td class="px-4 py-3">Marginal Tietê, km 15</td>
+                                    <td class="px-4 py-3">
+                                        <span class="status-badge bg-red-500/20 text-red-400 border border-red-500/30">Offline</span>
+                                    </td>
+                                    <td class="px-4 py-3">0</td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex gap-2">
+                                            <button class="p-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                                <i class="fa-solid fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="table-row">
+                                    <td class="px-4 py-3">CAM-004</td>
+                                    <td class="px-4 py-3">Av. Paulista, 1000</td>
+                                    <td class="px-4 py-3">
+                                        <span class="status-badge bg-green-500/20 text-green-400 border border-green-500/30">Ativa</span>
+                                    </td>
+                                    <td class="px-4 py-3">30</td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex gap-2">
+                                            <button class="p-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                                <i class="fa-solid fa-edit"></i>
+                                            </button>
+                                            <button class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Paginação -->
+                    <div class="p-4 border-t border-white/10 flex justify-between items-center">
+                        <div class="text-white/60 text-sm">
+                            Mostrando 4 de 8 câmeras
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 bg-white/5 rounded text-white/60 hover:bg-white/10 transition-colors">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button class="px-3 py-1 bg-[#fccd31] text-[#051f40] rounded font-medium">
+                                1
+                            </button>
+                            <button class="px-3 py-1 bg-white/5 rounded text-white/60 hover:bg-white/10 transition-colors">
+                                2
+                            </button>
+                            <button class="px-3 py-1 bg-white/5 rounded text-white/60 hover:bg-white/10 transition-colors">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Câmeras -->
+                <div class="camera-grid">
+                    <div class="relative group">
+                        <img src="/img/cam_1.jpg" alt="Câmera Avenida Principal" class="camera-feed w-full h-full">
+                        <div class="absolute bottom-2 left-2 bg-black/50 px-2 py-1 rounded text-xs">
+                            CAM-001 • 30 FPS
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <img src="/img/cam_2.jpg" alt="Câmera Rua das Flores" class="camera-feed w-full h-full">
+                        <div class="absolute bottom-2 left-2 bg-black/50 px-2 py-1 rounded text-xs">
+                            CAM-002 • 30 FPS
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <img src="/img/cam_3.jpg" alt="Câmera Marginal Tietê" class="camera-feed w-full h-full">
+                        <div class="absolute bottom-2 left-2 bg-black/50 px-2 py-1 rounded text-xs">
+                            CAM-003 • Offline
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <img src="/img/cam_4.jpg" alt="Câmera Av. Paulista" class="camera-feed w-full h-full">
+                        <div class="absolute bottom-2 left-2 bg-black/50 px-2 py-1 rounded text-xs">
+                            CAM-004 • 30 FPS
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pesquisa em tempo real
+            const searchInput = document.querySelector('input[type="text"]');
+            const tableRows = document.querySelectorAll('.table-row');
+            
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                
+                tableRows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Efeitos de hover para as ações
+            const actionButtons = document.querySelectorAll('button');
+            actionButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>SISVIA - Relatar Ocorrência</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #01142c;
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .top-bar {
+            background: #051f40;
+            border-bottom: 1px solid #1e3a5f;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .bottom-panel {
+            background: #051f40;
+            border-top: 1px solid #1e3a5f;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+            padding-bottom: 80px;
+        }
+        .menu-panel {
+            background: #051f40;
+            border-right: 1px solid #1e3a5f;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        }
+        .nav-item {
+            border-bottom: 1px solid #1e3a5f;
+            transition: background 0.3s ease;
+        }
+        .nav-item:active {
+            background: #0a2a5f;
+        }
+        .bottom-nav {
+            background: #051f40;
+            border-top: 1px solid #1e3a5f;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+            height: 70px;
+        }
+        .nav-tab {
+            transition: all 0.3s ease;
+            color: #94a3b8;
+            padding: 8px 0;
+        }
+        .nav-tab.active {
+            color: #3b82f6;
+        }
+        .nav-tab:active {
+            transform: scale(0.95);
+        }
+        .content-wrapper {
+            min-height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding: 20px 16px;
+        }
+        .form-card {
+            background: #0a2a5a;
+            border: 1px solid #1e3a5f;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .input-field {
+            background: #051f40;
+            border: 2px solid #1e3a5f;
+            border-radius: 12px;
+            color: white;
+            padding: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: #3b82f6;
+            background: #0a2a5f;
+            outline: none;
+        }
+        .input-field::placeholder {
+            color: #94a3b8;
+        }
+        .option-card {
+            background: #051f40;
+            border: 2px solid #1e3a5f;
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+        .option-card:active {
+            transform: scale(0.98);
+        }
+        .option-card.selected {
+            border-color: #3b82f6;
+            background: #0a2a5f;
+        }
+        .media-btn {
+            background: #051f40;
+            border: 2px solid #1e3a5f;
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .media-btn:active {
+            background: #0a2a5f;
+            transform: scale(0.98);
+        }
+        .submit-btn {
+            background: #3b82f6;
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .submit-btn:active {
+            background: #2563eb;
+            transform: scale(0.98);
+        }
+        .location-badge {
+            background: #1e3a5f;
+            border: 1px solid #3b82f6;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Menu Lateral -->
+    <div class="menu-panel fixed top-0 left-0 h-full w-80 transform -translate-x-full transition-transform duration-300 z-50" id="menuPanel">
+        <div class="p-6 h-full flex flex-col">
+            <!-- Cabeçalho do Menu -->
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-user text-white text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-lg text-white">João Silva</div>
+                    <div class="text-gray-400 text-sm">joao.silva@email.com</div>
+                </div>
+            </div>
+
+            <!-- Navegação -->
+            <nav class="flex-1">
+                <a href="inicio.html" class="nav-item flex items-center gap-4 p-4 text-blue-400">
+                    <i class="fas fa-home w-6 text-center"></i>
+                    <span class="font-semibold">Tela Inicial</span>
+                </a>
+                <a href="mobile_mapa.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-map-marked-alt w-6 text-center"></i>
+                    <span>Mapa em Tempo Real</span>
+                </a>
+                <a href="mobile_ocorrencia.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-exclamation-triangle w-6 text-center"></i>
+                    <span>Relatar Ocorrência</span>
+                </a>
+                <a href="mobile_alerta.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-bell w-6 text-center"></i>
+                    <span>Histórico de Notificações</span>
+                </a>
+                <a href="mobile_perfil.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-cog w-6 text-center"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="suporte.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-headset w-6 text-center"></i>
+                    <span>Suporte e Contato</span>
+                </a>
+            </nav>
+
+            <!-- Sair -->
+            <div class="border-t border-gray-700 pt-4">
+                <a href="login.html" class="nav-item flex items-center gap-4 p-4 text-red-400">
+                    <i class="fas fa-sign-out-alt w-6 text-center"></i>
+                    <span class="font-semibold">Sair</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay do Menu -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" id="menuOverlay"></div>
+
+    <!-- Barra Superior -->
+    <div class="top-bar p-4 sticky top-0 z-30">
+        <div class="flex items-center gap-4">
+            <button class="text-white text-xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="text-xl font-semibold text-white">Relatar Ocorrência</h1>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="content-wrapper">
+        <!-- Localização Atual -->
+        <div class="form-card">
+            <h2 class="font-bold text-lg mb-4 text-white">Localização</h2>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-blue-400 text-lg"></i>
+                    <div>
+                        <div class="text-white font-medium">Localização Automática</div>
+                        <div class="text-gray-400 text-sm">GPS ativado</div>
+                    </div>
+                </div>
+                <button class="location-badge flex items-center gap-2" onclick="atualizarLocalizacao()">
+                    <i class="fas fa-sync-alt text-blue-400"></i>
+                    <span>Atualizar</span>
+                </button>
+            </div>
+            <div class="text-center py-3 border-t border-[#1e3a5f]">
+                <div class="text-gray-300 text-sm" id="localizacaoAtual">
+                    Av. Central, 123 - Centro, São Paulo - SP
+                </div>
+            </div>
+        </div>
+
+        <!-- Tipo de Ocorrência -->
+        <div class="form-card">
+            <h2 class="font-bold text-lg mb-4 text-white">Tipo de Ocorrência</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="option-card text-center" onclick="selecionarTipo('acidente', this)">
+                    <i class="fas fa-car-crash text-red-400 text-2xl mb-2"></i>
+                    <div class="text-white font-medium">Acidente</div>
+                </div>
+                <div class="option-card text-center" onclick="selecionarTipo('bloqueio', this)">
+                    <i class="fas fa-road-barrier text-yellow-400 text-2xl mb-2"></i>
+                    <div class="text-white font-medium">Bloqueio</div>
+                </div>
+                <div class="option-card text-center" onclick="selecionarTipo('congestionamento', this)">
+                    <i class="fas fa-traffic-light text-orange-400 text-2xl mb-2"></i>
+                    <div class="text-white font-medium">Congestionamento</div>
+                </div>
+                <div class="option-card text-center" onclick="selecionarTipo('obras', this)">
+                    <i class="fas fa-tools text-blue-400 text-2xl mb-2"></i>
+                    <div class="text-white font-medium">Obras</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Descrição -->
+        <div class="form-card">
+            <h2 class="font-bold text-lg mb-4 text-white">Descrição</h2>
+            <textarea 
+                class="input-field" 
+                placeholder="Descreva brevemente a ocorrência..."
+                rows="4"
+                id="descricaoOcorrencia"
+            ></textarea>
+            <div class="flex justify-between items-center mt-2">
+                <span class="text-gray-400 text-sm">Máx. 200 caracteres</span>
+                <span class="text-gray-400 text-sm" id="contadorCaracteres">0/200</span>
+            </div>
+        </div>
+
+        <!-- Mídia -->
+        <div class="form-card">
+            <h2 class="font-bold text-lg mb-4 text-white">Adicionar Mídia (Opcional)</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <button class="media-btn flex flex-col items-center justify-center" onclick="adicionarFoto()">
+                    <i class="fas fa-camera text-green-400 text-xl mb-2"></i>
+                    <span class="text-white text-sm">Tirar Foto</span>
+                </button>
+                <button class="media-btn flex flex-col items-center justify-center" onclick="adicionarAudio()">
+                    <i class="fas fa-microphone text-purple-400 text-xl mb-2"></i>
+                    <span class="text-white text-sm">Gravar Áudio</span>
+                </button>
+            </div>
+            
+            <!-- Preview de Mídia -->
+            <div id="previewContainer" class="mt-4 hidden">
+                <div class="flex items-center justify-between p-3 bg-[#051f40] rounded-2xl border border-[#1e3a5f]">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-image text-green-400"></i>
+                        <div>
+                            <div class="text-white text-sm">imagem_ocorrencia.jpg</div>
+                            <div class="text-gray-400 text-xs">1.2 MB</div>
+                        </div>
+                    </div>
+                    <button class="text-red-400" onclick="removerMidia()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão Enviar -->
+        <button class="submit-btn mt-4 flex items-center justify-center gap-2 pulse-animation" onclick="enviarOcorrencia()">
+            <i class="fas fa-paper-plane"></i>
+            <span>Enviar Ocorrência</span>
+        </button>
+
+        <!-- Informações Importantes -->
+        <div class="form-card mt-4">
+            <div class="flex items-start gap-3">
+                <i class="fas fa-info-circle text-blue-400 mt-1"></i>
+                <div>
+                    <h3 class="font-semibold text-white mb-2">Informações Importantes</h3>
+                    <ul class="text-gray-300 text-sm space-y-1">
+                        <li>• Sua localização é compartilhada automaticamente</li>
+                        <li>• Ocorrências são verificadas pela central</li>
+                        <li>• Use fotos para maior precisão</li>
+                        <li>• Resposta em até 15 minutos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar Inferior -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 flex justify-around items-center p-3 z-30">
+        <a href="inicio.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-home text-xl mb-1"></i>
+            <span class="text-xs">Início</span>
+        </a>
+        <a href="mobile_mapa.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-map text-xl mb-1"></i>
+            <span class="text-xs">Mapa</span>
+        </a>
+        <a href="mobile_ocorrencia.html" class="nav-tab active flex flex-col items-center">
+            <i class="fas fa-exclamation-triangle text-xl mb-1"></i>
+            <span class="text-xs">Reportar</span>
+        </a>
+        <a href="mobile_alerta.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-bell text-xl mb-1"></i>
+            <span class="text-xs">Alertas</span>
+        </a>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4" id="confirmModal">
+        <div class="bg-[#051f40] border border-[#1e3a5f] rounded-2xl p-6 max-w-sm w-full">
+            <div class="text-center mb-4">
+                <i class="fas fa-check-circle text-green-400 text-4xl mb-3"></i>
+                <h3 class="font-bold text-white text-lg mb-2">Ocorrência Enviada!</h3>
+                <p class="text-gray-300 text-sm">Sua ocorrência foi registrada e será verificada pela nossa equipe.</p>
+            </div>
+            <button class="submit-btn w-full" onclick="fecharModal()">
+                <i class="fas fa-check"></i>
+                <span>Entendido</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let tipoOcorrenciaSelecionado = null;
+        let midiaAdicionada = false;
+
+        // Controle do Menu Lateral
+        function toggleMenu() {
+            const menu = document.getElementById('menuPanel');
+            const overlay = document.getElementById('menuOverlay');
+            
+            if (menu.classList.contains('-translate-x-full')) {
+                menu.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                menu.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Fechar menu ao clicar no overlay
+        document.getElementById('menuOverlay').addEventListener('click', toggleMenu);
+
+        // Selecionar tipo de ocorrência
+        function selecionarTipo(tipo, elemento) {
+            // Remover seleção anterior
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Adicionar seleção atual
+            elemento.classList.add('selected');
+            tipoOcorrenciaSelecionado = tipo;
+            
+            console.log(`Tipo selecionado: ${tipo}`);
+        }
+
+        // Atualizar localização
+        function atualizarLocalizacao() {
+            const localizacaoElement = document.getElementById('localizacaoAtual');
+            localizacaoElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Atualizando localização...';
+            
+            // Simular busca de localização
+            setTimeout(() => {
+                const localizacoes = [
+                    'Av. Paulista, 1000 - Bela Vista, São Paulo - SP',
+                    'Rua Augusta, 500 - Consolação, São Paulo - SP', 
+                    'Marginal Tietê, km 15 - Limão, São Paulo - SP',
+                    'Av. Faria Lima, 2000 - Itaim Bibi, São Paulo - SP'
+                ];
+                
+                const localizacaoAleatoria = localizacoes[Math.floor(Math.random() * localizacoes.length)];
+                localizacaoElement.textContent = localizacaoAleatoria;
+                
+                // Feedback visual
+                const badge = document.querySelector('.location-badge');
+                badge.innerHTML = '<i class="fas fa-check text-green-400"></i><span>Atualizado</span>';
+                setTimeout(() => {
+                    badge.innerHTML = '<i class="fas fa-sync-alt text-blue-400"></i><span>Atualizar</span>';
+                }, 2000);
+                
+            }, 1500);
+        }
+
+        // Contador de caracteres
+        document.getElementById('descricaoOcorrencia').addEventListener('input', function() {
+            const contador = document.getElementById('contadorCaracteres');
+            const caracteres = this.value.length;
+            contador.textContent = `${caracteres}/200`;
+            
+            if (caracteres > 190) {
+                contador.classList.add('text-red-400');
+            } else {
+                contador.classList.remove('text-red-400');
+            }
+        });
+
+        // Adicionar foto
+        function adicionarFoto() {
+            // Simular seleção de foto
+            midiaAdicionada = true;
+            const preview = document.getElementById('previewContainer');
+            preview.classList.remove('hidden');
+            
+            // Simular upload
+            console.log('Foto adicionada');
+        }
+
+        // Adicionar áudio
+        function adicionarAudio() {
+            // Simular gravação de áudio
+            midiaAdicionada = true;
+            const preview = document.getElementById('previewContainer');
+            preview.classList.remove('hidden');
+            
+            // Alterar ícone para áudio
+            const icon = preview.querySelector('.fa-image');
+            icon.className = 'fas fa-microphone text-purple-400';
+            
+            // Alterar texto
+            const texto = preview.querySelector('.text-white');
+            texto.textContent = 'audio_ocorrencia.mp3';
+            
+            console.log('Áudio adicionado');
+        }
+
+        // Remover mídia
+        function removerMidia() {
+            midiaAdicionada = false;
+            document.getElementById('previewContainer').classList.add('hidden');
+            console.log('Mídia removida');
+        }
+
+        // Enviar ocorrência
+        function enviarOcorrencia() {
+            const descricao = document.getElementById('descricaoOcorrencia').value;
+            
+            // Validações
+            if (!tipoOcorrenciaSelecionado) {
+                alert('Por favor, selecione o tipo de ocorrência');
+                return;
+            }
+            
+            if (!descricao.trim()) {
+                alert('Por favor, descreva a ocorrência');
+                return;
+            }
+            
+            if (descricao.length > 200) {
+                alert('A descrição deve ter no máximo 200 caracteres');
+                return;
+            }
+            
+            // Simular envio
+            console.log('Enviando ocorrência:', {
+                tipo: tipoOcorrenciaSelecionado,
+                descricao: descricao,
+                midia: midiaAdicionada,
+                localizacao: document.getElementById('localizacaoAtual').textContent
+            });
+            
+            // Mostrar modal de confirmação
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        // Fechar modal
+        function fecharModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            
+            // Limpar formulário
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById('descricaoOcorrencia').value = '';
+            document.getElementById('contadorCaracteres').textContent = '0/200';
+            document.getElementById('previewContainer').classList.add('hidden');
+            
+            tipoOcorrenciaSelecionado = null;
+            midiaAdicionada = false;
+        }
+
+        // Fechar menu ao redimensionar (mobile)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                document.getElementById('menuPanel').classList.add('-translate-x-full');
+                document.getElementById('menuOverlay').classList.add('hidden');
+            }
+        });
+
+        // Inicializar localização
+        window.addEventListener('load', atualizarLocalizacao);
+    </script>
+</body>
+</html>

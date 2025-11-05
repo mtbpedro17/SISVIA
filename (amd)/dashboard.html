@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SISVIA - Sistema Integrado de Monitoramento de Congestionamento nas Vias">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #01142c;
+        }
+        
+        .sidebar-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: #fccd31;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar-link:hover::before,
+        .sidebar-link.active::before {
+            transform: translateX(0);
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: currentColor;
+            opacity: 0.3;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .map-container {
+            background: linear-gradient(145deg, #0a2a5a, #051f40);
+            border: 1px solid #1e3a5f;
+        }
+        
+        .notification-item {
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .notification-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: #fccd31;
+        }
+        
+        .traffic-flow-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #4CAF50, #FFC107, #D32F2F);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .traffic-flow-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                transparent 30%, 
+                rgba(255,255,255,0.3) 50%, 
+                transparent 70%, 
+                transparent 100%);
+            animation: flow 2s infinite linear;
+        }
+        
+        @keyframes flow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .road {
+            position: absolute;
+            background: #4CAF50;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .road.moderate {
+            background: #FFC107;
+        }
+        
+        .road.congested {
+            background: #D32F2F;
+        }
+        
+        .marker {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        
+        .marker.incident {
+            background: #D32F2F;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+    </style>
+    
+    <title>SISVIA - Dashboard</title>
+</head>
+<body class="bg-[#01142c] text-white">
+    <div class="flex min-h-screen">
+        <!-- MENU LATERAL -->
+        <div class="w-64 bg-[#051f40] shadow-2xl shadow-gray-900/50 flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-white/10">
+                <img src="/img/logo.png" alt="SISVIA Logo" class="w-32 mx-auto">
+            </div>
+            
+            <!-- Navegação -->
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="dashboard.html" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg text-white bg-white/10">
+                    <i class="w-6 text-center fa-solid fa-home"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                
+                <a href="sensores.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-microchip"></i>
+                    <span class="font-medium">Sensores</span>
+                </a>
+                
+                <a href="camaras.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-camera"></i>
+                    <span class="font-medium">Câmeras</span>
+                </a>
+                
+                <a href="ocorrencias.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-exclamation-triangle"></i>
+                    <span class="font-medium">Ocorrências</span>
+                </a>
+                
+                <a href="usuarios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-user"></i>
+                    <span class="font-medium">Usuários</span>
+                </a>
+                
+                <a href="relatorios.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-chart-line"></i>
+                    <span class="font-medium">Relatórios</span>
+                </a>
+                
+                <a href="central_telefone.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-phone"></i>
+                    <span class="font-medium">Central Telefônica</span>
+                </a>
+                
+                <a href="configuracoes.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5">
+                    <i class="w-6 text-center fa-solid fa-cog"></i>
+                    <span class="font-medium">Configurações</span>
+                </a>
+            </nav>
+            
+            <!-- Footer do menu -->
+            <div class="p-4 border-t border-white/10">
+                <div class="text-center text-white/60 text-sm">
+                    v1.0.0
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="flex-1 p-6">
+            <!-- Cabeçalho -->
+            <div class="mb-6">
+                <h1 class="text-2xl font-bold text-white">Dashboard de Monitoramento</h1>
+                <p class="text-white/60 mt-1">Visão geral do sistema em tempo real</p>
+            </div>
+
+            <!-- Cards de Estatísticas -->
+            <div class="grid grid-cols-4 gap-4 mb-6">
+                <!-- Sensores Ativos -->
+                <div class="stat-card bg-[#144a92] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">Sensores Ativos</div>
+                        <i class="fa-solid fa-microchip text-blue-300"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold text-green-400">250</span>
+                        <span class="text-white/60 text-sm">/ 300</span>
+                    </div>
+                    <div class="mt-2">
+                        <div class="w-full bg-white/20 rounded-full h-2">
+                            <div class="bg-green-400 h-2 rounded-full" style="width: 83%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Câmeras Ativas -->
+                <div class="stat-card bg-[#144a92] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">Câmeras Ativas</div>
+                        <i class="fa-solid fa-camera text-blue-300"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold text-green-400">28</span>
+                        <span class="text-white/60 text-sm">/ 32</span>
+                    </div>
+                    <div class="mt-2">
+                        <div class="w-full bg-white/20 rounded-full h-2">
+                            <div class="bg-green-400 h-2 rounded-full" style="width: 87%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Congestionamentos -->
+                <div class="stat-card bg-[#74222c] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">Congestionamentos</div>
+                        <i class="fa-solid fa-traffic-light text-red-300"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold text-red-400">8</span>
+                        <span class="text-white/60 text-sm">vias críticas</span>
+                    </div>
+                    <div class="mt-2 text-red-300 text-sm">
+                        +2 desde ontem
+                    </div>
+                </div>
+
+                <!-- Alertas Recentes -->
+                <div class="stat-card bg-[#74222c] rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-white/80 text-sm font-medium">Alertas Recentes</div>
+                        <i class="fa-solid fa-bell text-red-300"></i>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold text-red-400">5</span>
+                        <span class="text-white/60 text-sm">últimas 24h</span>
+                    </div>
+                    <div class="mt-2 text-red-300 text-sm">
+                        3 não visualizados
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa e Notificações -->
+            <div class="grid grid-cols-3 gap-6 mb-6">
+                <!-- Mapa -->
+                <div class="col-span-2 map-container rounded-xl p-4 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-white">Mapa de Tráfego em Tempo Real</h3>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 bg-white/10 rounded text-white/80 hover:bg-white/20 transition-colors text-sm">
+                                <i class="fa-solid fa-sync-alt mr-1"></i> Atualizar
+                            </button>
+                            <button class="px-3 py-1 bg-white/10 rounded text-white/80 hover:bg-white/20 transition-colors text-sm">
+                                <i class="fa-solid fa-filter mr-1"></i> Filtrar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mapa Simulado -->
+                    <div class="h-64 bg-[#0a2a5a] rounded-lg relative overflow-hidden">
+                        <!-- Vias -->
+                        <div class="road" style="top: 20%; left: 10%; width: 80%; height: 6px;"></div>
+                        <div class="road congested" style="top: 35%; left: 5%; width: 90%; height: 6px;"></div>
+                        <div class="road moderate" style="top: 50%; left: 15%; width: 70%; height: 6px;"></div>
+                        <div class="road" style="top: 65%; left: 20%; width: 60%; height: 6px;"></div>
+                        
+                        <!-- Marcadores -->
+                        <div class="marker incident" style="top: 35%; left: 30%;"></div>
+                        <div class="marker incident" style="top: 65%; left: 70%;"></div>
+                        
+                        <!-- Legenda -->
+                        <div class="absolute bottom-4 right-4 bg-[#051f40] bg-opacity-95 rounded-lg p-3 border border-[#1e3a5f] text-xs">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-3 h-3 bg-[#4CAF50] rounded"></div>
+                                <span class="text-gray-300">Livre</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-3 h-3 bg-[#FFC107] rounded"></div>
+                                <span class="text-gray-300">Moderado</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-[#D32F2F] rounded"></div>
+                                <span class="text-gray-300">Congestionado</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 grid grid-cols-3 gap-3">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-400">12</div>
+                            <div class="text-white/60 text-sm">Vias Livres</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-yellow-400">8</div>
+                            <div class="text-white/60 text-sm">Moderado</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-red-400">4</div>
+                            <div class="text-white/60 text-sm">Congestionado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notificações -->
+                <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-white">Notificações Recentes</h3>
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">5 novas</span>
+                    </div>
+                    
+                    <div class="space-y-3 max-h-64 overflow-y-auto">
+                        <!-- Notificação 1 -->
+                        <div class="notification-item bg-white/5 p-3 rounded-lg">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 bg-red-500/20 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-exclamation-triangle text-red-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium text-white text-sm">Acidente na Av. Principal</div>
+                                    <div class="text-white/60 text-xs mt-1">Há 15 min • Trânsito parado</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notificação 2 -->
+                        <div class="notification-item bg-white/5 p-3 rounded-lg">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-traffic-light text-yellow-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium text-white text-sm">Congestionamento Severo</div>
+                                    <div class="text-white/60 text-xs mt-1">Há 30 min • Marginal Tietê</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notificação 3 -->
+                        <div class="notification-item bg-white/5 p-3 rounded-lg">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-camera text-blue-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium text-white text-sm">Câmera Offline</div>
+                                    <div class="text-white/60 text-xs mt-1">Há 2 h • CAM-015</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notificação 4 -->
+                        <div class="notification-item bg-white/5 p-3 rounded-lg">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-road-barrier text-orange-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-medium text-white text-sm">Obras na Pista</div>
+                                    <div class="text-white/60 text-xs mt-1">Há 4 h • Via Expressa</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 py-2 bg-white/10 rounded-lg text-white/80 hover:bg-white/20 transition-colors text-sm">
+                        <i class="fa-solid fa-list mr-2"></i> Ver Todas as Notificações
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fluxo de Veículos -->
+            <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-white">Fluxo de Veículos - Últimas 24h</h3>
+                    <div class="flex gap-2 text-sm">
+                        <button class="px-3 py-1 bg-[#fccd31] text-[#051f40] rounded font-medium">24h</button>
+                        <button class="px-3 py-1 bg-white/10 rounded text-white/80 hover:bg-white/20 transition-colors">7d</button>
+                        <button class="px-3 py-1 bg-white/10 rounded text-white/80 hover:bg-white/20 transition-colors">30d</button>
+                    </div>
+                </div>
+                
+                <!-- Gráfico Simulado -->
+                <div class="h-48 bg-[#0a2a5a] rounded-lg p-4 relative">
+                    <!-- Eixo Y -->
+                    <div class="absolute left-4 top-4 bottom-4 w-px bg-white/20"></div>
+                    <div class="absolute left-2 top-4 text-white/60 text-xs">1k</div>
+                    <div class="absolute left-2 top-1/2 transform -translate-y-1/2 text-white/60 text-xs">500</div>
+                    <div class="absolute left-2 bottom-4 text-white/60 text-xs">0</div>
+                    
+                    <!-- Barras do gráfico -->
+                    <div class="flex items-end justify-between h-32 ml-8 gap-2">
+                        <div class="flex-1 bg-green-500 rounded-t" style="height: 70%"></div>
+                        <div class="flex-1 bg-green-500 rounded-t" style="height: 85%"></div>
+                        <div class="flex-1 bg-yellow-500 rounded-t" style="height: 60%"></div>
+                        <div class="flex-1 bg-red-500 rounded-t" style="height: 90%"></div>
+                        <div class="flex-1 bg-green-500 rounded-t" style="height: 75%"></div>
+                        <div class="flex-1 bg-green-500 rounded-t" style="height: 65%"></div>
+                        <div class="flex-1 bg-yellow-500 rounded-t" style="height: 55%"></div>
+                    </div>
+                    
+                    <!-- Eixo X -->
+                    <div class="flex justify-between mt-2 ml-8 text-white/60 text-xs">
+                        <span>00:00</span>
+                        <span>06:00</span>
+                        <span>12:00</span>
+                        <span>18:00</span>
+                        <span>24:00</span>
+                    </div>
+                </div>
+                
+                <!-- Estatísticas do Fluxo -->
+                <div class="grid grid-cols-4 gap-4 mt-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-400">1.2k</div>
+                        <div class="text-white/60 text-sm">Pico/Hora</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-400">45km/h</div>
+                        <div class="text-white/60 text-sm">Velocidade Média</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-yellow-400">12min</div>
+                        <div class="text-white/60 text-sm">Tempo Médio</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-400">87%</div>
+                        <div class="text-white/60 text-sm">Eficiência</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simular atualização em tempo real dos dados
+            function updateDashboardData() {
+                // Atualizar contadores aleatórios para demonstração
+                const sensors = document.querySelector('.stat-card:nth-child(1) .text-2xl');
+                const cameras = document.querySelector('.stat-card:nth-child(2) .text-2xl');
+                const congestion = document.querySelector('.stat-card:nth-child(3) .text-2xl');
+                const alerts = document.querySelector('.stat-card:nth-child(4) .text-2xl');
+                
+                // Pequenas variações nos dados
+                const currentSensors = parseInt(sensors.textContent);
+                const currentCameras = parseInt(cameras.textContent);
+                const currentCongestion = parseInt(congestion.textContent);
+                const currentAlerts = parseInt(alerts.textContent);
+                
+                // Atualizar com pequenas variações
+                sensors.textContent = Math.max(240, Math.min(300, currentSensors + Math.floor(Math.random() * 3 - 1)));
+                cameras.textContent = Math.max(25, Math.min(32, currentCameras + Math.floor(Math.random() * 2 - 0)));
+                congestion.textContent = Math.max(5, Math.min(12, currentCongestion + Math.floor(Math.random() * 2 - 0)));
+                alerts.textContent = Math.max(3, Math.min(8, currentAlerts + Math.floor(Math.random() * 2 - 0)));
+            }
+            
+            // Atualizar dados a cada 30 segundos
+            setInterval(updateDashboardData, 30000);
+            
+            // Efeitos de hover nos cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

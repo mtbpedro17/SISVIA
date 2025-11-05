@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>SISVIA - Suporte e Contato</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #01142c;
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .top-bar {
+            background: #051f40;
+            border-bottom: 1px solid #1e3a5f;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .menu-panel {
+            background: #051f40;
+            border-right: 1px solid #1e3a5f;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        }
+        .nav-item {
+            border-bottom: 1px solid #1e3a5f;
+            transition: background 0.3s ease;
+        }
+        .nav-item:active {
+            background: #0a2a5f;
+        }
+        .bottom-nav {
+            background: #051f40;
+            border-top: 1px solid #1e3a5f;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+            height: 70px;
+        }
+        .nav-tab {
+            transition: all 0.3s ease;
+            color: #94a3b8;
+            padding: 8px 0;
+        }
+        .nav-tab.active {
+            color: #3b82f6;
+        }
+        .nav-tab:active {
+            transform: scale(0.95);
+        }
+        .content-wrapper {
+            min-height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding: 20px 16px;
+            padding-bottom: 100px;
+        }
+        .support-card {
+            background: #0a2a5a;
+            border: 1px solid #1e3a5f;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .contact-option {
+            background: #051f40;
+            border: 2px solid #1e3a5f;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+        .contact-option:active {
+            background: #0a2a5f;
+            transform: scale(0.98);
+        }
+        .faq-item {
+            background: #051f40;
+            border: 1px solid #1e3a5f;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        .faq-item:active {
+            background: #0a2a5f;
+        }
+        .action-btn {
+            background: #3b82f6;
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .action-btn:active {
+            background: #2563eb;
+            transform: scale(0.98);
+        }
+        .action-btn.secondary {
+            background: #1e3a5f;
+        }
+        .action-btn.secondary:active {
+            background: #0a2a5a;
+        }
+        .emergency-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .emergency-btn:active {
+            transform: scale(0.98);
+        }
+        .contact-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        .call-btn {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+        }
+        .email-btn {
+            background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Menu Lateral -->
+    <div class="menu-panel fixed top-0 left-0 h-full w-80 transform -translate-x-full transition-transform duration-300 z-50" id="menuPanel">
+        <div class="p-6 h-full flex flex-col">
+            <!-- Cabeçalho do Menu -->
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-user text-white text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-lg text-white">João Silva</div>
+                    <div class="text-gray-400 text-sm">joao.silva@email.com</div>
+                </div>
+            </div>
+
+            <!-- Navegação -->
+            <nav class="flex-1">
+                <a href="inicio.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-home w-6 text-center"></i>
+                    <span>Tela Inicial</span>
+                </a>
+                <a href="mapa.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-map-marked-alt w-6 text-center"></i>
+                    <span>Mapa em Tempo Real</span>
+                </a>
+                <a href="reportar.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-exclamation-triangle w-6 text-center"></i>
+                    <span>Relatar Ocorrência</span>
+                </a>
+                <a href="notificacoes.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-bell w-6 text-center"></i>
+                    <span>Histórico de Notificações</span>
+                </a>
+                <a href="configuracoes.html" class="nav-item flex items-center gap-4 p-4 text-gray-300">
+                    <i class="fas fa-cog w-6 text-center"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="suporte.html" class="nav-item flex items-center gap-4 p-4 text-blue-400">
+                    <i class="fas fa-headset w-6 text-center"></i>
+                    <span class="font-semibold">Suporte e Contato</span>
+                </a>
+            </nav>
+
+            <!-- Sair -->
+            <div class="border-t border-gray-700 pt-4">
+                <a href="login.html" class="nav-item flex items-center gap-4 p-4 text-red-400">
+                    <i class="fas fa-sign-out-alt w-6 text-center"></i>
+                    <span class="font-semibold">Sair</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay do Menu -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" id="menuOverlay"></div>
+
+    <!-- Barra Superior -->
+    <div class="top-bar p-4 sticky top-0 z-30">
+        <div class="flex items-center gap-4">
+            <button class="text-white text-xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="text-xl font-semibold text-white">Suporte e Contato</h1>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="content-wrapper">
+        <!-- Cabeçalho de Emergência -->
+        <div class="support-card fade-in">
+            <div class="text-center mb-4">
+                <i class="fas fa-exclamation-triangle text-yellow-400 text-3xl mb-3"></i>
+                <h2 class="font-bold text-lg text-white mb-2">Emergência no Trânsito?</h2>
+                <p class="text-gray-300 text-sm">Para situações de emergência, acidentes graves ou risco de vida</p>
+            </div>
+            <button class="emergency-btn pulse-animation flex items-center justify-center gap-3" onclick="ligarEmergencia()">
+                <i class="fas fa-phone-alt"></i>
+                <span>Ligar para Emergência - 190</span>
+            </button>
+        </div>
+
+        <!-- Contato Rápido -->
+        <div class="support-card fade-in">
+            <h2 class="font-bold text-lg mb-4 text-white">Contato Rápido</h2>
+            
+            <div class="contact-option" onclick="abrirWhatsApp()">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 whatsapp-btn rounded-2xl flex items-center justify-center">
+                            <i class="fab fa-whatsapp text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">WhatsApp</div>
+                            <div class="text-gray-400 text-sm">Suporte por mensagem</div>
+                        </div>
+                    </div>
+                    <span class="contact-badge">Online</span>
+                </div>
+            </div>
+
+            <div class="contact-option" onclick="ligarSuporte()">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 call-btn rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-phone-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Central SISVIA</div>
+                            <div class="text-gray-400 text-sm">Atendimento 24h</div>
+                        </div>
+                    </div>
+                    <span class="contact-badge">0800 123 4567</span>
+                </div>
+            </div>
+
+            <div class="contact-option" onclick="enviarEmail()">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 email-btn rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-envelope text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">E-mail</div>
+                            <div class="text-gray-400 text-sm">Resposta em 24h</div>
+                        </div>
+                    </div>
+                    <span class="contact-badge">suporte@sisvia.gov.br</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ - Perguntas Frequentes -->
+        <div class="support-card fade-in">
+            <h2 class="font-bold text-lg mb-4 text-white">Perguntas Frequentes</h2>
+            
+            <div class="faq-item" onclick="abrirFAQ(1)">
+                <div class="flex justify-between items-center">
+                    <div class="font-semibold text-white">Como reportar uma ocorrência?</div>
+                    <i class="fas fa-chevron-down text-gray-400"></i>
+                </div>
+                <div class="faq-answer hidden mt-3 text-gray-300 text-sm">
+                    Acesse a tela "Relatar Ocorrência", selecione o tipo de problema, descreva brevemente e envie. Sua localização é capturada automaticamente.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="abrirFAQ(2)">
+                <div class="flex justify-between items-center">
+                    <div class="font-semibold text-white">Os dados de localização são compartilhados?</div>
+                    <i class="fas fa-chevron-down text-gray-400"></i>
+                </div>
+                <div class="faq-answer hidden mt-3 text-gray-300 text-sm">
+                    Sua localização é usada apenas para melhorar a precisão dos alertas e nunca é compartilhada com terceiros sem sua autorização.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="abrirFAQ(3)">
+                <div class="flex justify-between items-center">
+                    <div class="font-semibold text-white">Como funcionam as notificações?</div>
+                    <i class="fas fa-chevron-down text-gray-400"></i>
+                </div>
+                <div class="faq-answer hidden mt-3 text-gray-300 text-sm">
+                    Você recebe alertas baseados na sua localização atual e rotas frequentes. Pode configurar quais tipos de notificações deseja receber nas Configurações.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="abrirFAQ(4)">
+                <div class="flex justify-between items-center">
+                    <div class="font-semibold text-white">O app consome muita bateria?</div>
+                    <i class="fas fa-chevron-down text-gray-400"></i>
+                </div>
+                <div class="faq-answer hidden mt-3 text-gray-300 text-sm">
+                    O SISVIA é otimizado para baixo consumo. Ative o "Modo Economia" nas Configurações para reduzir ainda mais o consumo.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="abrirFAQ(5)">
+                <div class="flex justify-between items-center">
+                    <div class="font-semibold text-white">Como atualizar meus dados?</div>
+                    <i class="fas fa-chevron-down text-gray-400"></i>
+                </div>
+                <div class="faq-answer hidden mt-3 text-gray-300 text-sm">
+                    Acesse Configurações → Editar Perfil para atualizar seus dados pessoais, email e telefone.
+                </div>
+            </div>
+        </div>
+
+        <!-- Outras Opções -->
+        <div class="support-card fade-in">
+            <h2 class="font-bold text-lg mb-4 text-white">Outras Opções</h2>
+            
+            <button class="action-btn secondary mb-3 flex items-center justify-center gap-2" onclick="abrirTutorial()">
+                <i class="fas fa-play-circle"></i>
+                <span>Ver Tutorial do App</span>
+            </button>
+
+            <button class="action-btn secondary mb-3 flex items-center justify-center gap-2" onclick="avaliarApp()">
+                <i class="fas fa-star"></i>
+                <span>Avaliar na App Store</span>
+            </button>
+
+            <button class="action-btn secondary flex items-center justify-center gap-2" onclick="compartilharApp()">
+                <i class="fas fa-share-alt"></i>
+                <span>Indicar para Amigos</span>
+            </button>
+        </div>
+
+        <!-- Informações de Contato -->
+        <div class="support-card fade-in">
+            <h2 class="font-bold text-lg mb-4 text-white">Informações de Contato</h2>
+            
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Telefone:</span>
+                    <span class="text-white">0800 123 4567</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">E-mail:</span>
+                    <span class="text-white">suporte@sisvia.gov.br</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Site:</span>
+                    <span class="text-white">www.sisvia.gov.br</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Horário:</span>
+                    <span class="text-white">24 horas / 7 dias</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Endereço:</span>
+                    <span class="text-white">Av. Paulista, 1000 - São Paulo/SP</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status do Sistema -->
+        <div class="support-card fade-in">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="font-bold text-lg text-white">Status do Sistema</h2>
+                <span class="contact-badge bg-green-500">Operacional</span>
+            </div>
+            <p class="text-gray-300 text-sm">
+                Todos os sistemas do SISVIA estão funcionando normalmente. Última verificação: há 5 min.
+            </p>
+            <button class="action-btn secondary mt-3 flex items-center justify-center gap-2" onclick="verificarStatus()">
+                <i class="fas fa-sync-alt"></i>
+                <span>Verificar Status</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar Inferior -->
+    <div class="bottom-nav fixed bottom-0 left-0 right-0 flex justify-around items-center p-3 z-30">
+        <a href="inicio.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-home text-xl mb-1"></i>
+            <span class="text-xs">Início</span>
+        </a>
+        <a href="mapa.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-map text-xl mb-1"></i>
+            <span class="text-xs">Mapa</span>
+        </a>
+        <a href="reportar.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-exclamation-triangle text-xl mb-1"></i>
+            <span class="text-xs">Reportar</span>
+        </a>
+        <a href="notificacoes.html" class="nav-tab flex flex-col items-center">
+            <i class="fas fa-bell text-xl mb-1"></i>
+            <span class="text-xs">Alertas</span>
+        </a>
+    </div>
+
+    <!-- Modal de Confirmação de Chamada -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4" id="callModal">
+        <div class="bg-[#051f40] border border-[#1e3a5f] rounded-2xl p-6 max-w-sm w-full">
+            <div class="text-center mb-4">
+                <i class="fas fa-phone-alt text-blue-400 text-4xl mb-3"></i>
+                <h3 class="font-bold text-white text-lg mb-2" id="modalTitle">Confirmar Chamada</h3>
+                <p class="text-gray-300 text-sm" id="modalNumber">Deseja ligar para <strong>0800 123 4567</strong>?</p>
+            </div>
+            <div class="flex gap-3">
+                <button class="flex-1 bg-gray-600 text-white py-3 rounded-xl font-semibold" onclick="fecharModal()">
+                    Cancelar
+                </button>
+                <button class="flex-1 bg-green-600 text-white py-3 rounded-xl font-semibold" onclick="confirmarChamada()">
+                    <i class="fas fa-phone mr-1"></i> Ligar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Controle do Menu Lateral
+        function toggleMenu() {
+            const menu = document.getElementById('menuPanel');
+            const overlay = document.getElementById('menuOverlay');
+            
+            if (menu.classList.contains('-translate-x-full')) {
+                menu.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                menu.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Fechar menu ao clicar no overlay
+        document.getElementById('menuOverlay').addEventListener('click', toggleMenu);
+
+        // Emergência
+        function ligarEmergencia() {
+            if (confirm('🚨 ATENÇÃO: Esta é uma ligação de EMERGÊNCIA para a polícia (190). Deseja continuar?')) {
+                // Simular ligação para emergência
+                alert('Ligando para 190 (Polícia)...\n\nDescreva claramente:\n• Localização exata\n• Tipo de emergência\n• Se há vítimas');
+            }
+        }
+
+        // Contato WhatsApp
+        function abrirWhatsApp() {
+            const numero = '5511999999999';
+            const mensagem = 'Olá! Preciso de ajuda com o SISVIA.';
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+            
+            // Em ambiente real, isso abriria o WhatsApp
+            alert('Abrindo WhatsApp...\n\nNúmero: +55 11 99999-9999\nMensagem: "Olá! Preciso de ajuda com o SISVIA."');
+            
+            // window.open(url, '_blank'); // Descomente para ambiente real
+        }
+
+        // Ligar para suporte
+        function ligarSuporte() {
+            document.getElementById('modalTitle').textContent = 'Central SISVIA';
+            document.getElementById('modalNumber').innerHTML = 'Deseja ligar para <strong>0800 123 4567</strong>?';
+            document.getElementById('callModal').classList.remove('hidden');
+        }
+
+        function confirmarChamada() {
+            alert('Ligando para Central SISVIA: 0800 123 4567\n\nHorário de atendimento: 24 horas');
+            fecharModal();
+        }
+
+        // Enviar email
+        function enviarEmail() {
+            const email = 'suporte@sisvia.gov.br';
+            const assunto = 'Suporte SISVIA - Ajuda Necessária';
+            const corpo = 'Prezados,\n\nPreciso de ajuda com:\n\n[Descreva seu problema aqui]\n\nAtenciosamente,\n[Seu Nome]';
+            
+            const mailto = `mailto:${email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+            
+            alert('Abrindo cliente de email...\n\nDestinatário: suporte@sisvia.gov.br\nAssunto: "Suporte SISVIA - Ajuda Necessária"');
+            
+            // window.location.href = mailto; // Descomente para ambiente real
+        }
+
+        // FAQ
+        function abrirFAQ(numero) {
+            const item = event.currentTarget;
+            const answer = item.querySelector('.faq-answer');
+            const icon = item.querySelector('.fa-chevron-down');
+            
+            // Alternar visibilidade
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Outras opções
+        function abrirTutorial() {
+            alert('Abrindo tutorial em vídeo do SISVIA...');
+        }
+
+        function avaliarApp() {
+            alert('Redirecionando para avaliação na App Store...');
+        }
+
+        function compartilharApp() {
+            alert('Compartilhando link do SISVIA...\n\n"Baixe o SISVIA - App oficial de trânsito em tempo real!"');
+        }
+
+        function verificarStatus() {
+            const statusBadge = document.querySelector('.contact-badge.bg-green-500');
+            const statusText = document.querySelector('.support-card:last-child .text-gray-300');
+            
+            // Simular verificação
+            statusBadge.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i>';
+            statusText.textContent = 'Verificando status do sistema...';
+            
+            setTimeout(() => {
+                statusBadge.innerHTML = 'Operacional';
+                statusBadge.className = 'contact-badge bg-green-500';
+                statusText.textContent = 'Todos os sistemas do SISVIA estão funcionando normalmente. Última verificação: agora.';
+            }, 2000);
+        }
+
+        // Modal functions
+        function fecharModal() {
+            document.getElementById('callModal').classList.add('hidden');
+        }
+
+        // Fechar menu ao redimensionar (mobile)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                document.getElementById('menuPanel').classList.add('-translate-x-full');
+                document.getElementById('menuOverlay').classList.add('hidden');
+            }
+        });
+
+        // Inicializar FAQ
+        window.addEventListener('load', () => {
+            console.log('Sistema de suporte carregado');
+        });
+    </script>
+</body>
+</html>
