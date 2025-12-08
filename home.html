@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>SISVIA Angola - Sistema Inteligente de Monitoramento de Trânsito</title>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #051f40 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0c2d5e 0%, #0a1a36 100%);
+        }
+        
+        .card-gradient {
+            background: rgba(5, 31, 64, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 58, 95, 0.3);
+            border-radius: 20px;
+        }
+        
+        .angola-flag {
+            background: linear-gradient(to bottom, #ce1126 50%, #000000 50%);
+            position: relative;
+        }
+        
+        .angola-flag::after {
+            content: '★';
+            position: absolute;
+            color: #ffcb00;
+            font-size: 1.2rem;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .traffic-flow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .traffic-flow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: trafficFlow 3s infinite;
+        }
+        
+        @keyframes trafficFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            background: rgba(30, 58, 95, 0.5);
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid;
+        }
+        
+        .traffic-light {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin: 0 5px;
+            position: relative;
+        }
+        
+        .traffic-light::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.7;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .image-zoom {
+            transition: transform 0.5s ease;
+        }
+        
+        .image-zoom:hover {
+            transform: scale(1.05);
+        }
+        
+        .road-line {
+            height: 4px;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .road-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: roadLine 1.5s infinite linear;
+        }
+        
+        @keyframes roadLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(30, 58, 95, 0.5);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin: 2px;
+            font-size: 0.85rem;
+        }
+        
+        .city-tag {
+            background: linear-gradient(135deg, #ce1126, #ffcb00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-50 card-gradient mx-4 lg:mx-8 mt-4 rounded-2xl shadow-xl">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-[#ce1126] to-[#000000] rounded-xl flex items-center justify-center relative">
+                        <i class="fas fa-traffic-light text-[#ffcb00] text-xl"></i>
+                        <div class="absolute -top-1 -right-1 w-6 h-6 angola-flag rounded-full"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-[#ce1126] to-[#ffcb00] bg-clip-text text-transparent">SISVIA ANGOLA</h1>
+                        <p class="text-xs text-gray-400">Sistema Inteligente de Trânsito</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#sobre" class="text-gray-300 hover:text-white transition-colors">Sobre</a>
+                    <a href="#tecnologia" class="text-gray-300 hover:text-white transition-colors">Tecnologia</a>
+                    <a href="#cidades" class="text-gray-300 hover:text-white transition-colors">Cidades</a>
+                    <a href="#estatisticas" class="text-gray-300 hover:text-white transition-colors">Impacto</a>
+                    <a href="#contato" class="bg-gradient-to-r from-[#ce1126] to-[#000000] px-6 py-2 rounded-full font-semibold hover:from-[#e63946] hover:to-[#333333] transition-all hover-lift">Experimentar</a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-800">
+                <div class="flex flex-col space-y-4">
+                    <a href="#sobre" class="text-gray-300 hover:text-white transition-colors py-2">Sobre</a>
+                    <a href="#tecnologia" class="text-gray-300 hover:text-white transition-colors py-2">Tecnologia</a>
+                    <a href="#cidades" class="text-gray-300 hover:text-white transition-colors py-2">Cidades</a>
+                    <a href="#estatisticas" class="text-gray-300 hover:text-white transition-colors py-2">Impacto</a>
+                    <a href="#contato" class="bg-gradient-to-r from-[#ce1126] to-[#000000] px-6 py-3 rounded-full font-semibold text-center">Experimentar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient py-16 lg:py-24 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[#ce1126] rounded-full -translate-y-32 translate-x-32 opacity-10"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#ffcb00] rounded-full translate-y-48 -translate-x-48 opacity-10"></div>
+        
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div>
+                    <div class="inline-flex items-center space-x-2 bg-[#ce1126] bg-opacity-30 px-4 py-2 rounded-full mb-6">
+                        <div class="pulse-dot bg-[#ffcb00]"></div>
+                        <span class="text-sm">Monitoramento em tempo real • Feito em Angola</span>
+                    </div>
+                    
+                    <h1 class="text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+                        Revolucionando a mobilidade em 
+                        <span class="glow-text text-transparent bg-gradient-to-r from-[#ce1126] to-[#ffcb00] bg-clip-text">Angola</span>
+                        com tecnologia de ponta
+                    </h1>
+                    
+                    <p class="text-xl text-gray-300 mb-8">
+                        O SISVIA Angola é a primeira plataforma de monitoramento inteligente de trânsito desenvolvida especificamente para as cidades angolanas, utilizando Computer Vision e Elastic Search.
+                    </p>
+                    
+                    <!-- Tech Stack -->
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tech-badge">
+                            <i class="fas fa-eye mr-2 text-blue-400"></i> Computer Vision
+                        </span>
+                        <span class="tech-badge">
+                            <i class="fas fa-search mr-2 text-green-400"></i> Elastic Stack
+                        </span>
+                        <span class="tech-badge">
+                            <i class="fas fa-robot mr-2 text-purple-400"></i> IA Preditiva
+                        </span>
+                        <span class="tech-badge">
+                            <i class="fas fa-bolt mr-2 text-yellow-400"></i> Tempo Real
+                        </span>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contato" class="bg-gradient-to-r from-[#ce1126] to-[#000000] px-8 py-4 rounded-full font-bold text-lg hover:from-[#e63946] hover:to-[#333333] transition-all hover-lift text-center">
+                            <i class="fas fa-play-circle mr-2"></i> Começar Agora
+                        </a>
+                        <a href="#tecnologia" class="border border-[#ce1126] text-[#ce1126] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#ce1126] hover:bg-opacity-10 transition-all text-center">
+                            <i class="fas fa-microchip mr-2"></i> Ver Tecnologia
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image/Visualization -->
+                <div class="relative">
+                    <div class="card-gradient p-2 rounded-2xl hover-lift">
+                        <div class="overflow-hidden rounded-xl">
+                            <img src="https://images.unsplash.com/photo-1612301345387-6d4db8e5d4b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                                 alt="Trânsito em Luanda, Angola" 
+                                 class="w-full h-64 lg:h-80 object-cover image-zoom rounded-lg">
+                        </div>
+                        
+                        <!-- Traffic Visualization Overlay -->
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black bg-opacity-70 backdrop-blur-sm rounded-xl p-4">
+                                <div class="flex justify-between items-center mb-3">
+                                    <div class="flex items-center">
+                                        <div class="traffic-light bg-green-500"></div>
+                                        <div class="traffic-light bg-yellow-500"></div>
+                                        <div class="traffic-light bg-red-500"></div>
+                                        <span class="ml-2 font-semibold">Status do Trânsito - Luanda</span>
+                                    </div>
+                                    <span class="text-xs text-gray-400">Ao Vivo</span>
+                                </div>
+                                
+                                <!-- Road Status -->
+                                <div class="space-y-2">
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>Marginal de Luanda</span>
+                                            <span class="text-red-400">Congestionado • 45min</span>
+                                        </div>
+                                        <div class="road-line bg-red-500"></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span>Avenida 21 de Janeiro</span>
+                                            <span class="text-yellow-400">Moderado • 20min</span>
+                                        </div>
+                                        <div class="road-line bg-yellow-500"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-16 lg:py-24">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6">Sobre o <span class="text-transparent bg-gradient-to-r from-[#ce1126] to-[#ffcb00] bg-clip-text">SISVIA Angola</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Desenvolvido por angolanos para Angola, nossa plataforma utiliza tecnologias avançadas adaptadas às necessidades específicas do trânsito nas cidades angolanas.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Image Gallery -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="row-span-2">
+                        <img src="https://images.unsplash.com/photo-1578979879663-4ba6a968a50a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Trânsito em Angola" 
+                             class="w-full h-full object-cover rounded-2xl image-zoom">
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" 
+                             alt="Tecnologia de monitoramento" 
+                             class="w-full h-48 object-cover rounded-2xl image-zoom">
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                             alt="Centro de controle" 
+                             class="w-full h-48 object-cover rounded-2xl image-zoom">
+                    </div>
+                </div>
+                
+                <!-- About Content -->
+                <div>
+                    <div class="card-gradient p-8 hover-lift">
+                        <h3 class="text-2xl font-bold mb-6">Feito para a Realidade Angolana</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="feature-icon bg-[#ce1126] bg-opacity-20 text-[#ce1126] mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marked-alt text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">Específico para Angola</h4>
+                                    <p class="text-gray-300">Desenvolvido considerando as particularidades do trânsito, infraestrutura e comportamento dos condutores angolanos.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="feature-icon bg-[#ffcb00] bg-opacity-20 text-[#ffcb00] mr-4 flex-shrink-0">
+                                    <i class="fas fa-users text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">Equipe 100% Angolana</h4>
+                                    <p class="text-gray-300">Nossa equipe de engenheiros e cientistas de dados é composta por talentos angolanos que entendem as necessidades locais.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="feature-icon bg-green-500 bg-opacity-20 text-green-400 mr-4 flex-shrink-0">
+                                    <i class="fas fa-handshake text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-2">Parcerias Locais</h4>
+                                    <p class="text-gray-300">Trabalhamos em conjunto com governos municipais e empresas de transporte para implementar soluções eficazes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-800">
+                            <a href="#cidades" class="text-[#ce1126] font-semibold hover:text-[#e63946] transition-colors">
+                                Ver cidades atendidas
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="tecnologia" class="py-16 lg:py-24 bg-gradient-to-b from-transparent to-[#0a1929]">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6">Tecnologia <span class="text-transparent bg-gradient-to-r from-[#ce1126] to-[#ffcb00] bg-clip-text">de Ponta</span></h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Utilizamos as tecnologias mais avançadas, incluindo Computer Vision e Elastic Stack, adaptadas para o contexto angolano.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Tech 1: Computer Vision -->
+                <div class="card-gradient p-8 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-eye text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Computer Vision</h3>
+                            <div class="text-xs text-gray-400">Visão Computacional Avançada</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Algoritmos de visão computacional que analisam câmeras em tempo real para detectar veículos, contar tráfego e identificar incidentes.
+                    </p>
+                    <div class="space-y-2 mb-6">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Detecção de veículos em tempo real</span>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Contagem automática de tráfego</span>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Identificação de infrações</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Computer Vision" 
+                             class="w-full h-48 object-cover rounded-xl">
+                    </div>
+                </div>
+                
+                <!-- Tech 2: Elastic Stack -->
+                <div class="card-gradient p-8 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-search text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Elastic Stack</h3>
+                            <div class="text-xs text-gray-400">Análise e Busca em Tempo Real</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Elasticsearch, Logstash e Kibana para processamento, análise e visualização de dados de tráfego em tempo real com alta performance.
+                    </p>
+                    <div class="space-y-2 mb-6">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Processamento de milhões de eventos</span>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Dashboards em tempo real com Kibana</span>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Busca instantânea em dados históricos</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Elastic Stack" 
+                             class="w-full h-48 object-cover rounded-xl">
+                    </div>
+                </div>
+                
+                <!-- Tech 3: IA Preditiva -->
+                <div class="card-gradient p-8 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-brain text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">IA Preditiva</h3>
+                            <div class="text-xs text-gray-400">Machine Learning para Trânsito</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Modelos de machine learning treinados com dados angolanos para prever congestionamentos e otimizar o fluxo de tráfego.
+                    </p>
+                    <div class="space-y-2 mb-6">
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Previsão de congestionamentos</span>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Otimização de rotas inteligentes</span>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-check text-green-400 mr-2"></i>
+                            <span>Análise de padrões de tráfego</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Inteligência Artificial" 
+                             class="w-full h-48 object-cover rounded-xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Section -->
+    <section id="cidades" class="py-16 lg:py-24">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6">Presente nas Principais <span class="text-transparent bg-gradient-to-r from-[#ce1126] to-[#ffcb00] bg-clip-text">Cidades</span> de Angola</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Já estamos transformando a mobilidade urbana em várias cidades angolanas, com planos de expansão para todo o país.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Luanda -->
+                <div class="card-gradient p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-[#ce1126] to-[#000000] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-city text-[#ffcb00] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 city-tag">Luanda</h3>
+                    <div class="text-sm text-gray-400 mb-4">Capital • Desde 2022</div>
+                    <div class="text-3xl font-bold text-green-400">42%</div>
+                    <div class="text-xs text-gray-400">Redução de congestionamentos</div>
+                </div>
+                
+                <!-- Huambo -->
+                <div class="card-gradient p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-[#ce1126] to-[#000000] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mountain text-[#ffcb00] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 city-tag">Huambo</h3>
+                    <div class="text-sm text-gray-400 mb-4">Planalto Central • Desde 2023</div>
+                    <div class="text-3xl font-bold text-green-400">35%</div>
+                    <div class="text-xs text-gray-400">Melhoria no fluxo</div>
+                </div>
+                
+                <!-- Lobito -->
+                <div class="card-gradient p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-[#ce1126] to-[#000000] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-anchor text-[#ffcb00] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 city-tag">Lobito</h3>
+                    <div class="text-sm text-gray-400 mb-4">Província de Benguela • Desde 2023</div>
+                    <div class="text-3xl font-bold text-green-400">28%</div>
+                    <div class="text-xs text-gray-400">Redução de acidentes</div>
+                </div>
+                
+                <!-- Lubango -->
+                <div class="card-gradient p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-[#ce1126] to-[#000000] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tree text-[#ffcb00] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 city-tag">Lubango</h3>
+                    <div class="text-sm text-gray-400 mb-4">Huíla • Desde 2024</div>
+                    <div class="text-3xl font-bold text-green-400">31%</div>
+                    <div class="text-xs text-gray-400">Eficiência no trânsito</div>
+                </div>
+            </div>
+            
+            <!-- Map Visualization -->
+            <div class="card-gradient p-8 rounded-2xl mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center">Expansão Nacional</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-gray-300 mb-6">
+                            Nosso plano de expansão contempla todas as 18 províncias de Angola até 2026. Já estamos presentes em 4 cidades principais e em processo de implementação em mais 6.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-[#ce1126] rounded-full mr-3"></div>
+                                <span>Implementado (4 cidades)</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-[#ffcb00] rounded-full mr-3"></div>
+                                <span>Em implementação (6 cidades)</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-gray-600 rounded-full mr-3"></div>
+                                <span>Planejado (8 cidades)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-64 bg-gray-800 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                             alt="Mapa de Angola" 
+                             class="w-full h-full object-cover">
+                        <!-- City markers -->
+                        <div class="absolute top-1/4 left-1/4 w-6 h-6 bg-[#ce1126] rounded-full border-2 border-white"></div>
+                        <div class="absolute top-1/3 left-1/2 w-6 h-6 bg-[#ce1126] rounded-full border-2 border-white"></div>
+                        <div class="absolute top-2/3 left-1/3 w-6 h-6 bg-[#ce1126] rounded-full border-2 border-white"></div>
+                        <div class="absolute top-1/2 left-2/3 w-6 h-6 bg-[#ce1126] rounded-full border-2 border-white"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="estatisticas" class="py-16 lg:py-24 bg-gradient-to-b from-[#0a1929] to-transparent">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6">Impacto <span class="text-transparent bg-gradient-to-r from-[#ce1126] to-[#ffcb00] bg-clip-text">Real</span> em Angola</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Resultados mensuráveis que estão transformando a mobilidade urbana nas cidades angolanas.
+                </p>
+            </div>
+            
+            <!-- Statistics Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                <div class="stat-card card-gradient p-6 text-center rounded-2xl">
+                    <div class="text-4xl font-bold text-[#ce1126] mb-2">42%</div>
+                    <div class="text-gray-300">Redução de congestionamentos em Luanda</div>
+                </div>
+                
+                <div class="stat-card card-gradient p-6 text-center rounded-2xl">
+                    <div class="text-4xl font-bold text-[#ffcb00] mb-2">35%</div>
+                    <div class="text-gray-300">Menos tempo no trânsito em média</div>
+                </div>
+                
+                <div class="stat-card card-gradient p-6 text-center rounded-2xl">
+                    <div class="text-4xl font-bold text-green-400 mb-2">28%</div>
+                    <div class="text-gray-300">Redução de acidentes de trânsito</div>
+                </div>
+                
+                <div class="stat-card card-gradient p-6 text-center rounded-2xl">
+                    <div class="text-4xl font-bold text-blue-400 mb-2">50K+</div>
+                    <div class="text-gray-300">Usuários ativos da plataforma</div>
+                </div>
+            </div>
+            
+            <!-- Image Gallery for Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="relative rounded-2xl overflow-hidden h-64">
+                    <img src="https://images.unsplash.com/photo-1578979879663-4ba6a968a50a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Trânsito em Luanda" 
+                         class="w-full h-full object-cover image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <div class="text-2xl font-bold text-white">Luanda</div>
+                        <div class="text-gray-300">42% menos congestionamentos</div>
+                    </div>
+                </div>
+                
+                <div class="relative rounded-2xl overflow-hidden h-64">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" 
+                         alt="Tecnologia SISVIA" 
+                         class="w-full h-full object-cover image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <div class="text-2xl font-bold text-white">50K+ Usuários</div>
+                        <div class="text-gray-300">Ativos na plataforma</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card border-[#ce1126] p-6 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" 
+                             alt="João Manuel" 
+                             class="w-12 h-12 object-cover rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">João Manuel</h4>
+                            <p class="text-sm text-gray-400">Governo Provincial de Luanda</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">
+                        "O SISVIA revolucionou a gestão do trânsito em Luanda. Pela primeira vez temos dados precisos em tempo real para tomada de decisões."
+                    </p>
+                </div>
+                
+                <div class="testimonial-card border-[#ffcb00] p-6 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                             alt="Maria Fernandes" 
+                             class="w-12 h-12 object-cover rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Maria Fernandes</h4>
+                            <p class="text-sm text-gray-400">Engenheira de Tráfego - Huambo</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">
+                        "A combinação de Computer Vision com Elastic Stack nos dá uma visão completa do trânsito que nunca tivemos antes."
+                    </p>
+                </div>
+                
+                <div class="testimonial-card border-green-500 p-6 rounded-2xl">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Carlos Silva" 
+                             class="w-12 h-12 object-cover rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Carlos Silva</h4>
+                            <p class="text-sm text-gray-400">Motorista de Aplicativo - Lobito</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">
+                        "Economizo mais de 1 hora por dia com as rotas otimizadas do SISVIA. O aplicativo é indispensável para meu trabalho."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contato" class="py-16 lg:py-24 relative overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1612301345387-6d4db8e5d4b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Fundo CTA Angola" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#ce1126]/80 to-[#000000]/80"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="card-gradient p-8 lg:p-12 rounded-3xl text-center max-w-4xl mx-auto">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6">Pronto para transformar o trânsito na sua cidade?</h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Seja uma prefeitura, empresa de transporte ou desenvolvedor, junte-se à revolução da mobilidade inteligente em Angola.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#" class="bg-gradient-to-r from-[#ce1126] to-[#000000] px-8 py-4 rounded-full font-bold text-lg hover:from-[#e63946] hover:to-[#333333] transition-all hover-lift">
+                        <i class="fas fa-calendar-check mr-2"></i> Agendar Demonstração
+                    </a>
+                    <a href="#" class="border border-[#ce1126] text-[#ce1126] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#ce1126] hover:bg-opacity-10 transition-all">
+                        <i class="fas fa-file-alt mr-2"></i> Documentação API
+                    </a>
+                </div>
+                
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <div class="text-center">
+                        <i class="fas fa-phone text-[#ffcb00] text-xl mb-2"></i>
+                        <div class="font-semibold">Ligue para nós</div>
+                        <div class="text-gray-300">+244 923 456 789</div>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-envelope text-[#ffcb00] text-xl mb-2"></i>
+                        <div class="font-semibold">Envie um email</div>
+                        <div class="text-gray-300">contato@sisvia.ao</div>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-map-marker-alt text-[#ffcb00] text-xl mb-2"></i>
+                        <div class="font-semibold">Visite nosso escritório</div>
+                        <div class="text-gray-300">Luanda, Talatona</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-[#ce1126] to-[#000000] rounded-xl flex items-center justify-center">
+                            <i class="fas fa-traffic-light text-[#ffcb00]"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">SISVIA ANGOLA</h3>
+                            <p class="text-xs text-gray-400">Tecnologia 100% Angolana</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Transformando a mobilidade urbana em Angola com Computer Vision, Elastic Stack e IA Preditiva.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Produto</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Funcionalidades</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Para Municípios</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API para Desenvolvedores</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Documentação</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Empresa</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Sobre Nós</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Carreiras</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Parcerias</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Conecte-se</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#ce1126] transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#0a66c2] transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#ffcb00] transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#ff0000] transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Receba novidades sobre mobilidade em Angola
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 SISVIA Angola - Sistema Inteligente de Monitoramento de Trânsito. Todos os direitos reservados. Desenvolvido com orgulho em Angola.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    const mobileMenuButton = document.getElementById('mobileMenuButton');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    // Smooth scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-2xl');
+            } else {
+                header.classList.remove('shadow-2xl');
+            }
+        });
+        
+        // Animate statistics when in view
+        const observerOptions = {
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate statistics
+                    const statCards = document.querySelectorAll('.stat-card');
+                    statCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('hover-lift');
+                        }, index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        const statsSection = document.getElementById('estatisticas');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+        
+        // Traffic light animation
+        function animateTrafficLights() {
+            const lights = document.querySelectorAll('.traffic-light');
+            lights.forEach((light, index) => {
+                setTimeout(() => {
+                    light.style.animation = 'none';
+                    setTimeout(() => {
+                        light.style.animation = 'pulse 2s infinite';
+                    }, 100);
+                }, index * 1000);
+            });
+            
+            setTimeout(animateTrafficLights, 4000);
+        }
+        
+        // Start traffic light animation
+        setTimeout(animateTrafficLights, 1000);
+        
+        // Simulate live data updates for Angola cities
+        function updateLiveData() {
+            const statusElements = document.querySelectorAll('.road-line');
+            if (statusElements.length > 0) {
+                // Randomly change one status
+                const randomIndex = Math.floor(Math.random() * statusElements.length);
+                const randomElement = statusElements[randomIndex];
+                
+                const statuses = [
+                    { class: 'bg-green-500', text: 'Livre' },
+                    { class: 'bg-yellow-500', text: 'Moderado' },
+                    { class: 'bg-red-500', text: 'Congestionado' }
+                ];
+                
+                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                
+                // Remove all color classes
+                randomElement.classList.remove('bg-green-500', 'bg-yellow-500', 'bg-red-500');
+                // Add new color
+                randomElement.classList.add(randomStatus.class);
+                
+                // Update text if available
+                const textElement = randomElement.previousElementSibling.querySelector('span');
+                if (textElement) {
+                    const currentText = textElement.textContent;
+                    const newText = currentText.replace(/Livre|Moderado|Congestionado/, randomStatus.text);
+                    textElement.textContent = newText;
+                    
+                    // Update color of text
+                    textElement.classList.remove('text-green-400', 'text-yellow-400', 'text-red-400');
+                    if (randomStatus.text === 'Livre') {
+                        textElement.classList.add('text-green-400');
+                    } else if (randomStatus.text === 'Moderado') {
+                        textElement.classList.add('text-yellow-400');
+                    } else {
+                        textElement.classList.add('text-red-400');
+                    }
+                }
+            }
+            
+            setTimeout(updateLiveData, 5000 + Math.random() * 5000);
+        }
+        
+        // Start live data updates
+        setTimeout(updateLiveData, 3000);
+        
+        // Preload images for better performance
+        window.addEventListener('load', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                if (!img.complete) {
+                    img.style.opacity = '0';
+                    img.addEventListener('load', function() {
+                        this.style.transition = 'opacity 0.5s ease';
+                        this.style.opacity = '1';
+                    });
+                }
+            });
+        });
+        
+        // Angola flag animation
+        const angolaFlag = document.querySelector('.angola-flag');
+        if (angolaFlag) {
+            setInterval(() => {
+                angolaFlag.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    angolaFlag.style.transform = 'scale(1)';
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html> 
